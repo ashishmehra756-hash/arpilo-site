@@ -1,4 +1,4 @@
-/* arpilo.ca festive touches (Ashish, 17 Nov 2026: "give it winter, festive look with live holiday music in the
+/* arpilo.ca festive touches (17 Nov 2026: "give it winter, festive look with live holiday music in the
    background if possible"). Copied to site/festive.js by site_build.py.
    - Snow falls over the pink hero only (it would vanish against the pale chapters), and stops when the hero is out
      of view, the tab is hidden, or the visitor's device asks for reduced motion.
