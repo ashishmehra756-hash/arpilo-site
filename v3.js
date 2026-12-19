@@ -1,4 +1,3 @@
-/* colour tiles */
 (function(){
 document.addEventListener('click',function(e){
   var c=e.target.closest('.chip');
@@ -17,7 +16,6 @@ var ps=document.getElementById('pick'),wp=document.getElementById('wasp');
 if(ps&&wp){var R=JSON.parse(wp.dataset.reg);ps.addEventListener('change',function(){wp.textContent='CA$'+R[ps.selectedIndex].toFixed(2)});}
 })();
 
-/* menu button, folding footer, home header, 7 Dec 2026 */
 (function(){
 var b=document.body,btn=document.querySelector('.menubtn'),nl=document.getElementById('navl');
 function shut(){b.classList.remove('menuopen');if(btn)btn.setAttribute('aria-expanded','false')}

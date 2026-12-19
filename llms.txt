@@ -1,4 +1,4 @@
-# Arpilo
+# Arpilo Victoria Studio
 
 > Arpilo is a 3D design studio in Victoria, BC. We design and print lights inspired by this coast (lichen, arbutus and ammonite), ring dishes, gnomes and stone trees; we choose natural stones and beaded bracelets one by one; and we offer marketing and 3D printing for local businesses. Order online and we post anywhere in Canada.
 
@@ -61,6 +61,10 @@
 - [Petrified wood](https://arpilo.ca/item/petrified-wood.html): Wood that turned to stone, millions of years old. CA$3.60
 - [Little stone egg](https://arpilo.ca/item/little-stone-egg.html): A small polished egg, picked for you from the mix. CA$0.90
 - [Green aventurine pocket stone](https://arpilo.ca/item/green-aventurine-pocket-stone.html): A smooth green stone that shimmers when you tilt it. CA$0.90
+- [Rhodonite sphere](https://arpilo.ca/item/rhodonite-sphere.html): Rose pink with black veins, polished round. CA$50.00
+- [Mexican agate sphere](https://arpilo.ca/item/mexican-agate-sphere.html): Grey, cream and caramel bands with rings like eyes. CA$50.00
+- [Afghan jade sphere (calcite)](https://arpilo.ca/item/afghan-jade-sphere.html): Pale green with honey bands, soft as sea glass. CA$30.00
+- [Xiuyan jade mushroom (serpentine)](https://arpilo.ca/item/jade-mushroom.html): A dark green stone mushroom with a twisting cap. CA$30.00
 - [Amethyst wishing bottle](https://arpilo.ca/item/amethyst-wishing-bottle.html): Purple amethyst chips in a little corked glass bottle. CA$6.99
 - [Rose quartz wishing bottle](https://arpilo.ca/item/rose-quartz-wishing-bottle.html): Soft pink rose quartz chips in a little corked glass bottle. CA$6.99
 - [Carnelian wishing bottle](https://arpilo.ca/item/carnelian-wishing-bottle.html): Orange-red carnelian chips in a little corked glass bottle. CA$6.99
@@ -68,7 +72,7 @@
 - [Aquamarine wishing bottle](https://arpilo.ca/item/aquamarine-wishing-bottle.html): Pale blue aquamarine chips in a little corked glass bottle. CA$6.99
 - [Garnet wishing bottle](https://arpilo.ca/item/garnet-wishing-bottle.html): Dark red garnet chips in a little corked glass bottle. CA$6.99
 - [Moonstone wishing bottle](https://arpilo.ca/item/moonstone-wishing-bottle.html): White moonstone chips with black flecks in a little corked glass bottle. CA$6.99
-- [Stone hamster with a camera](https://arpilo.ca/item/stone-hamster-camera.html): A carved stone hamster in a pink knit hat, heart sunglasses and a little blue camera. CA$9.47
+- [Stone hamster with a camera](https://arpilo.ca/item/stone-hamster-camera.html): A carved stone hamster in a raspberry knit hat, heart sunglasses and a little blue camera. CA$9.47
 - [Stone hamster with a mug of beer](https://arpilo.ca/item/stone-hamster-mug.html): A carved stone hamster in a yellow knit hat, star sunglasses and a tiny mug of beer. CA$9.47
 - [Stone hamster with a Christmas tree](https://arpilo.ca/item/stone-hamster-tree.html): A carved stone hamster in a red LOVE hat, round glasses and a little Christmas tree. CA$9.47
 - [Stone hamster with a donut](https://arpilo.ca/item/stone-hamster-donut.html): A carved stone hamster in a cream knit hat, heart sunglasses and a little pink donut. CA$9.47
@@ -122,6 +126,15 @@
 - [Capricorn zodiac bracelet](https://arpilo.ca/item/zodiac-capricorn.html): Red agate. CA$22.50 (sale, regular from CA$30.00)
 - [Aquarius zodiac bracelet](https://arpilo.ca/item/zodiac-aquarius.html): Lavender stones and tiger eye. CA$22.50 (sale, regular from CA$30.00)
 - [Pisces zodiac bracelet](https://arpilo.ca/item/zodiac-pisces.html): Sea-blue aquamarine and amethyst. CA$22.50 (sale, regular from CA$30.00)
+
+## Stones by feeling
+
+- [Stones for love](https://arpilo.ca/feel/love.html): A pink stone pressed into the hand of someone who needs one. Rose quartz and rhodonite are given for love, kindness and self-love.
+- [Stones for calm](https://arpilo.ca/feel/calm.html): A purple stone on the bedside shelf, a blue one beside the desk. Amethyst, sodalite and amazonite have long been kept close for calm.
+- [Stones for luck](https://arpilo.ca/feel/luck.html): A green stone in the pocket on a first day. Green aventurine and jade are the traditional stones of luck and fresh starts.
+- [Stones for courage](https://arpilo.ca/feel/courage.html): A warm red stone held tight before something big. Carnelian, tiger eye and red jasper are carried for courage and drive.
+- [Stones for protection](https://arpilo.ca/feel/protection.html): A black stone by the front door or on the wrist. Obsidian, onyx and larvikite are worn for protection and grounding.
+- [Stones for clarity](https://arpilo.ca/feel/clarity.html): A clear stone on the desk on a foggy morning. Clear quartz and labradorite are kept for focus, intuition and a clear head.
 
 ## Pages
 

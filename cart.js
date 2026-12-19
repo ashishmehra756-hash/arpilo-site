@@ -1,17 +1,12 @@
-/* arpilo.ca cart: bracelets only (Etsy sells the rest). Built into site/cart.js by site_build.py,
-   which fills in CFG. The cart lives in this browser only; prices are re-checked against every
-   PayPal payment before anything ships. */
 (function () {
   var CFG = {"clientId": "BAAQVRrimYHVsuTti72omEa0fW3qJox6diO_CJ3ZUCZnQxTetog1MLdM5HuhH_xhBdHB4KJ7XW1IrmYbPg", "ship": 5.0, "freeFrom": 30.0, "minOrder": 4.0, "five": 34.99, "email": "hello@arpilo.ca"};
   var KEY = 'arpilo-cart';
 
-  /* 18 Nov security check: whatever is in browser storage is cleaned on the way in - names are plain text,
-     prices and counts are numbers - so nothing stored there can run as code on the cart page. */
   function load() {
     var c; try { c = JSON.parse(localStorage.getItem(KEY)); } catch (e) { c = null; }
     if (!Array.isArray(c)) return [];
     return c.map(function (it) {
-      return { n: String(it && it.n || '').slice(0, 120), p: Math.max(0, +(it && it.p) || 0), d: !!(it && it.d),
+      return { n: String(it && it.n || '').slice(0, 120), p: Math.max(0, +(it && it.p) || 0), d: false,
                f: !!(it && it.f), q: Math.max(0, Math.floor(+(it && it.q) || 0)) };
     }).filter(function (it) { return it.n && it.q > 0; });
   }
@@ -19,9 +14,6 @@
   function money(n) { return 'CA$' + (+n || 0).toFixed(2); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return '&#' + ch.charCodeAt(0) + ';'; }); }
 
-  /* Deal pieces: every 5 for CFG.five (34.99); fewer than 5 pay their own price. ARPILO15 (the card in every
-     Etsy box) takes 15% off after the bundle. Free delivery is judged before the code, so using the
-     code never makes delivery reappear. */
   function totals(cart) {
     var deal = [], full = 0, count = 0;
     cart.forEach(function (it) {
@@ -32,7 +24,7 @@
     var n = deal.length, fives = Math.floor(n / 5);
     var bundled = deal.slice(0, 5 * fives).reduce(function (a, b) { return a + b; }, 0);
     var items = full + deal.reduce(function (a, b) { return a + b; }, 0);
-    var bundle = Math.max(0, Math.round((bundled - CFG.five * fives) * 100) / 100);   // never above their own prices (17 Nov)
+    var bundle = Math.max(0, Math.round((bundled - CFG.five * fives) * 100) / 100);
     var sub = items - bundle;
     var code = codeOn() ? Math.round(sub * RATE[codeOn()] * 100) / 100 : 0;
     var ship = count === 0 || sub >= CFG.freeFrom || cart.some(function (it) { return it.f; }) ? 0 : CFG.ship;
@@ -47,7 +39,6 @@
     document.querySelectorAll('.cartlink').forEach(function (a) { a.textContent = 'Cart' + (c ? ' (' + c + ')' : ''); });
   }
 
-  /* Product page: chooser, live price, add to cart. */
   function product() {
     var box = document.getElementById('buyform'); if (!box) return;
     var P = JSON.parse(box.dataset.p), sel = document.getElementById('pick'), price = document.getElementById('liveprice');
@@ -71,8 +62,6 @@
     };
   }
 
-  /* A pairing button on another piece's page (26 Nov 2026: 4 LED tealights offered on the tree page). It adds the same cart
-     line the tealight page itself adds, so the cart and the PayPal price check see one item, not two. */
   function pairs() {
     Array.prototype.forEach.call(document.querySelectorAll('button.addpair'), function (b) {
       b.onclick = function () {
@@ -86,12 +75,11 @@
     });
   }
 
-  /* Cart page. */
   function cartPage() {
     var root = document.getElementById('cart'); if (!root) return;
     function draw() {
       var c = load(), t = totals(c);
-      if (!c.length) { root.innerHTML = '<p>Your cart is empty. <a href="index.html#bracelets">See the bracelets.</a></p>'; return; }
+      if (!c.length) { root.innerHTML = '<p>Your cart is empty. <a href="/#light">See what we make.</a></p>'; return; }
       var rows = c.map(function (it, k) {
         return '<tr><td>' + esc(it.n) + (it.d ? ' <span class="dealtag">deal</span>' : '') + '</td>' +
           '<td class="q"><button data-k="' + k + '" data-v="-1" aria-label="One fewer">&minus;</button> ' + it.q +
@@ -101,12 +89,10 @@
       var toFree = CFG.freeFrom - t.sub;
       root.innerHTML = '<table class="carttable">' + rows + '</table>' +
         '<dl class="sums"><dt>Items</dt><dd>' + money(t.items) + '</dd>' +
-        (t.bundle > 0 ? '<dt>5 for ' + money(CFG.five) + '</dt><dd>&minus;' + money(t.bundle) + '</dd>' : '') +
         (t.code > 0 ? '<dt>' + codeOn() + '</dt><dd>&minus;' + money(t.code) + '</dd>' : '') +
         '<dt>Delivery</dt><dd>' + (t.ship ? money(t.ship) : 'Free') + '</dd>' +
         '<dt class="tot">Total</dt><dd class="tot">' + money(t.total) + '</dd></dl>' +
-        (t.toFive ? '<p class="dealnote">Add ' + t.toFive + ' more glow or opalite bracelets: any 5 for CA$34.99, with free delivery.</p>'
-          : t.ship && toFree > 0 ? '<p class="note">Add ' + money(toFree) + ' more for free delivery.</p>' : '') +
+        (t.ship && toFree > 0 ? '<p class="note">Add ' + money(toFree) + ' more for free delivery.</p>' : '') +
         '<form class="codebox" id="codebox"><input id="code" placeholder="Code" autocomplete="off" value="' +
         codeOn() + '"><button type="submit">' + (codeOn() ? 'Remove' : 'Apply') + '</button></form>' +
         '<p class="note" id="codemsg"></p>' +
@@ -135,8 +121,7 @@
 
   function pay(c, t) {
     var box = document.getElementById('paybox');
-    if (t.sub < CFG.minOrder) {          /* a lone small order costs more to send than it earns */
-      box.innerHTML = '<p class="dealnote">Orders start at ' + money(CFG.minOrder) + ' in items, before delivery. Add ' +
+    if (t.sub < CFG.minOrder) {      box.innerHTML = '<p class="dealnote">Orders start at ' + money(CFG.minOrder) + ' in items, before delivery. Add ' +
         money(CFG.minOrder - t.sub) + ' more to check out.</p>';
       return;
     }
@@ -168,9 +153,6 @@
             application_context: { shipping_preference: 'GET_FROM_FILE', brand_name: 'Arpilo' }
           });
         },
-        /* Canada only (31 Oct): PayPal refuses any delivery address outside Canada. Rejects only when a
-           country is actually given and it is not CA, so a Canadian buyer is never blocked by a missing field.
-           Every order is still checked by hand before it ships. */
         onShippingAddressChange: function (data, actions) {
           var cc = data && data.shippingAddress && data.shippingAddress.countryCode;
           if (cc && cc !== 'CA') return actions.reject(data.errors && data.errors.COUNTRY_ERROR);
