@@ -100,7 +100,7 @@ body.v3{overflow-x:clip}html{scroll-padding-top:96px}
 .v3services .pkgprice{font-weight:500;font-size:18px;margin:0 0 10px}
 .v3services .pkgprice s{color:var(--ink2);font-weight:400;margin-right:4px}
 .v3services .pkgfor{font-weight:400;font-size:14px;color:var(--ink2)}
-.v3services .pkgnote,.v3services .pkgterms{font-size:14px;color:var(--ink2)}
+.v3services .pkgnote,.v3services .pkgterms{font-size:14px;color:var(--ink2)}.v3about .aboutimg{margin:20px 0 0;max-width:340px}.v3about .aboutimg img{width:100%;height:auto;border-radius:14px;display:block}.bizgal{margin:28px 0 24px}.bizgal h4{margin-bottom:12px}.bizrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;max-width:760px}.bizrow figure{margin:0}.bizrow img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}.bizrow figcaption{font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.45}
 .v3services .isfdx{margin:18px 0 24px;padding:18px 22px;border:1px solid var(--rule);border-radius:14px}
 .v3services .isfdx h4{margin:0 0 6px}.v3services .isfdx h4+p{margin-top:0}
 .v3services .isfdx ul,.v3services .isfdx ol{margin:6px 0 14px;padding-left:20px}.v3services .isfdx li{margin:0 0 6px}
