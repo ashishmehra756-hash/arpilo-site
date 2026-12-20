@@ -91,7 +91,7 @@ body.v3{overflow-x:clip}html{scroll-padding-top:96px}
 .v3services h3{font-family:Fraunces,Georgia,serif;font-size:28px;font-weight:500;margin:0}
 .v3services .svcsub{margin:4px 0 14px;color:var(--ink2);font-size:15px;letter-spacing:.02em}
 .v3services .svcprice{font-weight:500}.v3services .btn{margin-top:8px}
-.v3services .isf{grid-column:1/-1}
+.v3services .isf{grid-column:1/-1;min-width:0}
 .v3services .pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 14px}
 .v3services .pkg{border:1px solid var(--rule);border-radius:16px;padding:18px 20px;background:var(--bg,#fff)}
 .v3services .pkg.pkgpick{border-width:2px;border-color:var(--ink2)}
